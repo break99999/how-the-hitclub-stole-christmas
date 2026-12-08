@@ -1,0 +1,291 @@
+/* How the Hitclub Stole Christmas — colours pulled from the cover art */
+:root {
+  --night: #160909;      /* page background */
+  --black: #0b0505;      /* player body */
+  --ember: #2a1212;      /* buttons, dividers */
+  --oxblood: #611114;    /* borders, title bar, selected row */
+  --crimson: #90181d;    /* primary button */
+  --glow: #c8242b;       /* glow + progress */
+  --red: #e8585d;        /* small red text (passes contrast on black) */
+  --cream: #ece4d0;      /* body text */
+  --snow: #f4f1ea;       /* headline */
+  --gold: #dfc99e;       /* star gold */
+  --sage: #9e9881;       /* angel's dress */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--night);
+  /* static snow, sits under the falling snow */
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1.6px);
+  background-size: 29px 29px, 43px 43px;
+  background-position: 0 0, 13px 21px;
+  color: var(--cream);
+  font-family: Tahoma, Verdana, Geneva, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+a { color: var(--sage); }
+a:hover { color: var(--snow); }
+:focus-visible { outline: 1px solid var(--red); outline-offset: 2px; }
+
+#snowfall {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 10;
+  padding: 8px 12px;
+  background: var(--oxblood);
+  color: var(--snow);
+}
+.skip:focus { top: 8px; }
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---------- header ---------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  border-bottom: 1px solid var(--oxblood);
+}
+.logo {
+  font-family: Silkscreen, monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--red);
+  line-height: 44px;
+}
+.top nav { display: flex; flex-wrap: wrap; }
+.top nav a {
+  padding: 0 10px;
+  line-height: 44px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 44px;
+}
+.cover {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--crimson);
+  box-shadow:
+    0 0 0 4px var(--night),
+    0 0 0 5px var(--oxblood),
+    0 0 48px rgba(200, 36, 43, .45);
+}
+h1 {
+  margin: 28px 0 0;
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: clamp(40px, 8vw, 58px);
+  line-height: 1.1;
+  color: var(--snow);
+  text-shadow: 0 0 6px var(--glow), 0 0 22px rgba(200, 36, 43, .7);
+}
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 10px;
+  margin: 10px 0 0;
+  font-family: Silkscreen, monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+.countdown {
+  margin: 6px 0 0;
+  font-family: VT323, monospace;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--red);
+}
+
+/* ---------- player ---------- */
+.player {
+  max-width: 540px;
+  margin: 36px auto 0;
+  background: var(--black);
+  border: 1px solid var(--oxblood);
+  box-shadow: 4px 4px 0 #000;
+}
+.player-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 8px;
+  background: var(--oxblood);
+  font-family: Silkscreen, monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--cream);
+}
+.lcd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 14px 4px;
+  font-family: VT323, monospace;
+  font-size: 22px;
+  color: var(--red);
+}
+.now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.time { color: var(--gold); flex: none; }
+/* the padding gives the thin bar a bigger click/touch area */
+.seek { margin: 0 14px; padding: 8px 0; cursor: pointer; }
+.seek-track { height: 4px; background: #321414; }
+.seek-fill { width: 0; height: 4px; background: var(--glow); }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px 14px;
+}
+.transport { display: flex; gap: 4px; }
+.ctl {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--ember);
+  border: 1px solid var(--oxblood);
+  color: var(--cream);
+  cursor: pointer;
+}
+.ctl:hover { background: var(--oxblood); }
+.ctl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.ctl .icon-pause { display: none; }
+.player.is-playing .ctl .icon-play { display: none; }
+.player.is-playing .ctl .icon-pause { display: block; }
+.buy { display: flex; gap: 4px; }
+.btn {
+  line-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--oxblood);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: var(--cream);
+}
+.btn:hover { background: var(--oxblood); color: var(--snow); }
+.btn-red { background: var(--crimson); color: var(--snow); }
+.btn-red:hover { background: var(--glow); }
+
+/* ---------- the naughty list ---------- */
+.list, .info { max-width: 640px; margin: 44px auto 0; }
+h2 {
+  margin: 0 0 10px;
+  text-align: center;
+  font-family: Silkscreen, monospace;
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--red);
+}
+.tracks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  border-top: 1px solid var(--ember);
+}
+.trk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ember);
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.trk:hover { background: var(--ember); }
+.trk[aria-current="true"] { background: var(--oxblood); color: var(--snow); }
+.trk-n { font-family: VT323, monospace; font-size: 18px; color: var(--sage); width: 22px; flex: none; }
+.trk-name { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ---------- info ---------- */
+.info dl { margin: 0; border-top: 1px solid var(--ember); }
+.info dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ember);
+}
+.info dt { color: var(--sage); letter-spacing: 2px; text-transform: uppercase; font-size: 10px; }
+.info dd { margin: 0; font-size: 12px; text-align: right; }
+
+/* ---------- footer ---------- */
+.foot {
+  margin-top: 48px;
+  padding-top: 14px;
+  border-top: 1px solid var(--oxblood);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--sage);
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 560px) {
+  .top { justify-content: center; }
+  .top nav { justify-content: center; }
+  .tracks { grid-template-columns: minmax(0, 1fr); }
+  .controls { justify-content: center; }
+  .foot { flex-direction: column; align-items: center; text-align: center; }
+}

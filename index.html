@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Hitclub Stole Christmas — Hitclub Records</title>
+  <meta name="description" content="How the Hitclub Stole Christmas: a Hitclub Records compilation of 14 artists. Out December 18, 2026.">
+  <meta name="theme-color" content="#160909">
+
+  <!-- Link previews (Discord, iMessage, socials). Swap in absolute URLs once the site has a domain. -->
+  <meta property="og:type" content="music.album">
+  <meta property="og:title" content="How the Hitclub Stole Christmas">
+  <meta property="og:description" content="A Hitclub Records compilation. 14 artists. Out December 18, 2026.">
+  <meta property="og:image" content="assets/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="snowfall" aria-hidden="true"></canvas>
+  <a class="skip" href="#listen">Skip to the player</a>
+
+  <div class="wrap">
+    <header class="top">
+      <span class="logo">HITCLUB RECORDS</span>
+      <nav aria-label="Main">
+        <a href="#listen">listen</a>
+        <a href="#list">the list</a>
+        <a href="#info">info</a>
+        <a href="#contact">contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <img class="cover" src="assets/cover-720.webp" width="720" height="720"
+             alt="Album cover: an angel holding a gold star beside a parchment scroll titled Naughty List, listing the fourteen artists">
+        <h1>How the Hitclub Stole Christmas</h1>
+        <p class="sub">
+          <span>A COMPILATION</span>
+          <span aria-hidden="true">+</span>
+          <span id="release-line">OUT 12.18.2026</span>
+        </p>
+        <p class="countdown" id="countdown" aria-live="off" hidden></p>
+      </section>
+
+      <section id="listen" class="player" aria-label="Player">
+        <div class="player-bar">
+          <span>HITCLUB.AMP</span>
+          <span id="status">STOPPED</span>
+        </div>
+        <div class="lcd">
+          <span class="now" id="now-playing">01. A CLEAN BREAK</span>
+          <span class="time" id="time">00:00</span>
+        </div>
+        <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Seek"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="seek-track"><div class="seek-fill" id="seek-fill"></div></div>
+        </div>
+        <div class="controls">
+          <div class="transport">
+            <button type="button" class="ctl" id="prev" aria-label="Previous track">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5L9 12l10 7V5zM5 5v14"/></svg>
+            </button>
+            <button type="button" class="ctl" id="play" aria-label="Play">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon-play"><path d="M7 4l13 8-13 8V4z"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="icon-pause"><path d="M7 4v16M17 4v16"/></svg>
+            </button>
+            <button type="button" class="ctl" id="stop" aria-label="Stop">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg>
+            </button>
+            <button type="button" class="ctl" id="next" aria-label="Next track">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7V5zM19 5v14"/></svg>
+            </button>
+          </div>
+          <div class="buy">
+            <!-- TODO: put the real Bandcamp / streaming links here -->
+            <a href="#" class="btn">BUY</a>
+            <a href="#" class="btn btn-red">STREAM</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="list" class="list" aria-labelledby="list-title">
+        <h2 id="list-title">+ THE NAUGHTY LIST +</h2>
+        <ol class="tracks" id="tracks"></ol>
+      </section>
+
+      <section id="info" class="info" aria-labelledby="info-title">
+        <h2 id="info-title">+ INFO +</h2>
+        <dl>
+          <div><dt>title</dt><dd>How the Hitclub Stole Christmas</dd></div>
+          <div><dt>label</dt><dd>Hitclub Records</dd></div>
+          <div><dt>artists</dt><dd>14</dd></div>
+          <div><dt>out</dt><dd><time datetime="2026-12-18">December 18, 2026</time></dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer id="contact" class="foot">
+      <span>© 2026 HITCLUB RECORDS</span>
+      <span>+ + + no santas were harmed + + +</span>
+      <!-- TODO: real contact address -->
+      <a href="mailto:[EMAIL]">contact</a>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
