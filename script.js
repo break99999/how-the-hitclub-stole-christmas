@@ -270,6 +270,26 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
   }
 })();
 
+/* ---------------- snowy cover video ---------------- */
+// Visitors who turn off animations get the still cover (the video's poster).
+(function cover() {
+  const video = $('cover');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!video) return;
+  function apply() {
+    if (reduce.matches) {
+      video.removeAttribute('autoplay');
+      video.pause();
+      video.currentTime = 0;
+      video.load(); // back to the poster
+    } else {
+      video.play().catch(() => {}); // blocked autoplay just leaves the poster
+    }
+  }
+  if (reduce.matches) apply();
+  reduce.addEventListener('change', apply);
+})();
+
 /* ---------------- falling snow ---------------- */
 (function snow() {
   const canvas = $('snowfall');

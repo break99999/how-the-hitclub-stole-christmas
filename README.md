@@ -103,5 +103,7 @@ running at http://localhost:8080 the page uses the local API automatically.
 
 ## Files
 
-- `assets/cover.webp`: full-size cover. `cover-720.webp` is shown on the page. `cover.jpg` is for link previews.
+- `assets/cover.webp`: full-size cover. `cover.jpg` is for link previews.
+- `assets/cover-snow-720.mp4`: the cover with falling snow (8-second loop), shown on the page.
+  `cover-720.webp` is its still image, shown until it plays and to visitors who turn off animations.
 - `assets/favicon.png` and `apple-touch-icon.png` are cropped from the cover's gold star.

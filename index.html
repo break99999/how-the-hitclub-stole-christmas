@@ -46,8 +46,12 @@
 
     <main>
       <section class="hero">
-        <img class="cover" src="assets/cover-720.webp" width="720" height="720"
-             alt="Album cover: an angel holding a gold star beside a parchment scroll titled Naughty List, listing the fourteen artists">
+        <!-- The cover with falling snow. Shows the still cover (poster) until it
+             plays, and stays still for visitors who turn off animations. -->
+        <video class="cover" id="cover" src="assets/cover-snow-720.mp4" poster="assets/cover-720.webp"
+               width="720" height="720" autoplay muted loop playsinline disablepictureinpicture
+               role="img"
+               aria-label="Album cover: an angel holding a gold star beside a parchment scroll titled Naughty List, listing the fourteen artists"></video>
         <h1>How the Hitclub Stole Christmas</h1>
         <p class="sub">
           <span>A COMPILATION</span>
