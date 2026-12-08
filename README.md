@@ -19,7 +19,21 @@ Then open http://localhost:8080.
 | Audio previews | put files in `audio/` and set each track's `src`, e.g. `'audio/01-a-clean-break.mp3'` |
 | BUY / STREAM links | `index.html`, the two `href="#"` links in the player (marked `TODO`) |
 | Contact e-mail | `index.html`, `mailto:[EMAIL]` in the footer |
-| Link-preview image | once there's a domain, make `og:image` in `index.html` an absolute URL |
+
+## Hosting
+
+GitHub Pages serves the site from the `main` branch of
+[break99999/how-the-hitclub-stole-christmas](https://github.com/break99999/how-the-hitclub-stole-christmas)
+at https://howthehitclubstolechristmas.com. The `CNAME` file holds the domain, so don't delete it.
+Anything pushed to `main` goes live within a minute or two.
+
+DNS is managed at Squarespace Domains:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
+| AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
+| CNAME | www | break99999.github.io |
 
 Tracks without a `src` show "NO PREVIEW YET — OUT 12.18" when played.
 The countdown under the title switches to "OUT NOW" at midnight on December 18 in each visitor's time zone.
