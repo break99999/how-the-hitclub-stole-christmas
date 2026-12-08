@@ -226,16 +226,19 @@ h2 {
   letter-spacing: 4px;
   color: var(--red);
 }
+/* two lists side by side: 01–07 on the left, 08–14 on the right.
+   Each column stacks on its own, so a long title never leaves a gap
+   in the other column. */
 .tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  align-items: start;
+}
+.tracks ol {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* album order runs down the left column (01–07), then the right (08–14) */
-  grid-template-rows: repeat(7, auto);
-  grid-auto-flow: column;
-  column-gap: 16px;
   border-top: 1px solid var(--ember);
 }
 .trk {
@@ -292,7 +295,8 @@ h2 {
 @media (max-width: 560px) {
   .top { justify-content: center; }
   .top nav { justify-content: center; }
-  .tracks { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .tracks { grid-template-columns: minmax(0, 1fr); }
+  .tracks ol + ol { border-top: 0; }
   .controls { justify-content: center; }
   .foot { flex-direction: column; align-items: center; text-align: center; }
 }

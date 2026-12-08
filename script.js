@@ -54,7 +54,14 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
     return pad2(i + 1) + '. ' + t.artist + (t.title ? ' — ' + t.title : '');
   };
 
-  // build the naughty list: number, then title over artist
+  // build the naughty list: number, then title over artist.
+  // Two separate lists (01–07, 08–14) so each column stacks on its own
+  // and a long title in one column doesn't push rows apart in the other.
+  const half = Math.ceil(TRACKS.length / 2);
+  const cols = [document.createElement('ol'), document.createElement('ol')];
+  cols[1].start = half + 1;
+  cols.forEach((ol) => el.list.appendChild(ol));
+
   const buttons = TRACKS.map((t, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
@@ -66,7 +73,7 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
     b.querySelector('.trk-artist').textContent = t.artist;
     b.addEventListener('click', () => select(i, true));
     li.appendChild(b);
-    el.list.appendChild(li);
+    cols[i < half ? 0 : 1].appendChild(li);
     return b;
   });
 
