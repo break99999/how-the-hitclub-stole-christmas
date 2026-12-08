@@ -1,25 +1,26 @@
 /* How the Hitclub Stole Christmas — player, countdown, snow */
 
 // ---------------------------------------------------------------
-// Tracklist. Fill in `title` and point `src` at an audio file
-// (e.g. 'audio/01-a-clean-break.mp3') and the player will play it.
-// Tracks without a `src` show a "no preview yet" message instead.
+// Tracklist, in album order. Titles and artists are shown exactly as
+// written here (no forced capitals), so keep the spelling as-is.
+// Point `src` at an audio file (e.g. 'audio/01-healer.mp3') and the
+// player will play it; tracks without one show "no preview yet".
 // ---------------------------------------------------------------
 const TRACKS = [
-  { artist: 'A Clean Break',     title: '', src: '' },
-  { artist: 'epic fail',         title: '', src: '' },
-  { artist: 'Healer',            title: '', src: '' },
-  { artist: 'blehh',             title: '', src: '' },
-  { artist: 'h4rtbrkr',          title: '', src: '' },
-  { artist: 'Soul Bird',         title: '', src: '' },
-  { artist: 'Untender',          title: '', src: '' },
-  { artist: 'Hermit Of Babylon', title: '', src: '' },
-  { artist: 'Slugcat',           title: '', src: '' },
-  { artist: 'Bleeder',           title: '', src: '' },
-  { artist: 'Dan Desolate',      title: '', src: '' },
-  { artist: 'Cosolus',           title: '', src: '' },
-  { artist: 'GULP',              title: '', src: '' },
-  { artist: 'MIL3KARTON',        title: '', src: '' },
+  { title: 'it’s a wonderful life',                    artist: 'healer',            src: '' },
+  { title: 'it’s christmas!',                          artist: 'h4rtbrkr',          src: '' },
+  { title: 'Bury Me Alive in Coal',                    artist: 'Untender',          src: '' },
+  { title: 'snowday!',                                 artist: 'Hermit of Babylon', src: '' },
+  { title: 'this december',                            artist: 'cosolus',           src: '' },
+  { title: 'christmas party',                          artist: 'Bleeder',           src: '' },
+  { title: 'your cold heart',                          artist: 'GULP',              src: '' },
+  { title: 'Blood on the Snow',                        artist: 'Sovlbird',          src: '' },
+  { title: 'eyes wide shut',                           artist: 'a clean break',     src: '' },
+  { title: 'i’m painting my walls blehh for christmas', artist: 'blehh',             src: '' },
+  { title: 'gay love song',                            artist: 'mil3karton',        src: '' },
+  { title: 'Healer Hit His Head',                      artist: 'Slugcat',           src: '' },
+  { title: 'Frostbiter',                               artist: 'epic fail',         src: '' },
+  { title: 'christmas',                                artist: 'Dan Desolate',      src: '' },
 ];
 
 // Midnight at the start of release day, in the visitor's own time zone.
@@ -47,20 +48,22 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
   let cur = 0;
   let messageTimer = null;
 
+  // player display, Winamp style: "01. artist — title"
   const label = (i) => {
     const t = TRACKS[i];
-    return pad2(i + 1) + '. ' + t.artist.toUpperCase() + (t.title ? ' — ' + t.title.toUpperCase() : '');
+    return pad2(i + 1) + '. ' + t.artist + (t.title ? ' — ' + t.title : '');
   };
 
-  // build the naughty list
+  // build the naughty list: number, then title over artist
   const buttons = TRACKS.map((t, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'trk';
-    b.innerHTML = '<span class="trk-n"></span><span class="trk-name"></span>';
+    b.innerHTML = '<span class="trk-n"></span><span class="trk-text"><span class="trk-title"></span><span class="trk-artist"></span></span>';
     b.querySelector('.trk-n').textContent = pad2(i + 1);
-    b.querySelector('.trk-name').textContent = t.artist + (t.title ? ' — ' + t.title : '');
+    b.querySelector('.trk-title').textContent = t.title;
+    b.querySelector('.trk-artist').textContent = t.artist;
     b.addEventListener('click', () => select(i, true));
     li.appendChild(b);
     el.list.appendChild(li);

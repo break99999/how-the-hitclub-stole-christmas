@@ -15,8 +15,7 @@ Then open http://localhost:8080.
 
 | What | Where |
 | --- | --- |
-| Track titles | `TRACKS` at the top of `script.js` (`title: ''`) |
-| Audio previews | put files in `audio/` and set each track's `src`, e.g. `'audio/01-a-clean-break.mp3'` |
+| Audio previews | put files in `audio/` and set each track's `src` in `TRACKS` at the top of `script.js`, e.g. `'audio/01-healer.mp3'` |
 | BUY / STREAM links | `index.html`, the two `href="#"` links in the player (marked `TODO`) |
 | Contact e-mail | `index.html`, `mailto:[EMAIL]` in the footer |
 
@@ -36,6 +35,8 @@ DNS is managed at Squarespace Domains:
 | CNAME | www | break99999.github.io |
 
 Tracks without a `src` show "NO PREVIEW YET — OUT 12.18" when played.
+Track titles and artist names appear exactly as written in `TRACKS` (no forced capitals), so copy them carefully.
+The rest of the design (headings, menu, buttons) is in capitals on purpose.
 The countdown under the title switches to "OUT NOW" at midnight on December 18 in each visitor's time zone.
 
 ## Files
