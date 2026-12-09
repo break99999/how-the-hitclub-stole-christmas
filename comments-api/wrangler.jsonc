@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hitclub-comments",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // Once a day: erase scrambled IPs older than 24 hours.
+  "triggers": { "crons": ["17 4 * * *"] },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hitclub-comments",
+      // From `npx wrangler d1 create hitclub-comments` (see README.md)
+      "database_id": "9a418da1-12ac-4918-b20c-a8e05978ca64",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  "vars": {
+    // Sites allowed to call the API from a browser, comma-separated.
+    "ALLOWED_ORIGINS": "https://howthehitclubstolechristmas.com,https://www.howthehitclubstolechristmas.com",
+    // "true" closes comments: old ones stay visible, nobody can post.
+    "READ_ONLY": "false",
+    // Optional Cloudflare Turnstile bot check. Put the widget's site key here and
+    // its secret key in the TURNSTILE_SECRET secret. Leave empty to turn it off.
+    "TURNSTILE_SITE_KEY": ""
+  }
+  // Secrets (set with `npx wrangler secret put NAME`, never written here):
+  //   ADMIN_KEY         passphrase that unlocks the delete buttons
+  //   TURNSTILE_SECRET  only if TURNSTILE_SITE_KEY is set
+}

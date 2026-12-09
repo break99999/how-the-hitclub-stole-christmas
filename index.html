@@ -38,6 +38,7 @@
         <a href="#listen">listen</a>
         <a href="#list">the list</a>
         <a href="#info">info</a>
+        <a href="#comments">comments</a>
         <a href="#contact">contact</a>
       </nav>
     </header>
@@ -106,6 +107,60 @@
           <div><dt>out</dt><dd><time datetime="2026-12-18">December 18, 2026</time></dd></div>
         </dl>
       </section>
+
+      <!-- Anonymous comments. comments.js loads them from the API at data-api
+           (comments-api/ in this repo) once the visitor scrolls near. -->
+      <section id="comments" class="comments" aria-labelledby="comments-title"
+               data-api="https://hitclub-comments.hitclub-comments.workers.dev">
+        <h2 id="comments-title">+ COMMENTS +</h2>
+        <div id="post-form-slot"></div>
+        <p class="comments-count" id="comments-count" hidden></p>
+        <p class="comments-msg" id="comments-msg" role="status">LOADING COMMENTS…</p>
+        <noscript><p class="comments-msg">TURN ON JAVASCRIPT TO SEE THE COMMENTS.</p></noscript>
+        <div class="threads" id="threads"></div>
+        <button type="button" class="btn comments-older" id="comments-older" hidden>LOAD OLDER</button>
+        <p class="comments-note">
+          everyone posts as Anonymous. no links. be nice to the artists.
+          to keep spam out we keep a scrambled copy of your IP address for 24 hours, then erase it.
+          to get a post taken down, use the contact link below.
+        </p>
+
+        <!-- Shown when the address ends in #admin. The key turns on the delete buttons. -->
+        <div class="admin-bar" id="admin" hidden>
+          <form class="admin-login" id="admin-login">
+            <label for="admin-key">ADMIN KEY</label>
+            <input id="admin-key" type="password" autocomplete="current-password" required>
+            <button type="submit" class="btn">UNLOCK</button>
+          </form>
+          <p class="admin-on" id="admin-on" hidden>
+            ADMIN MODE: DELETE BUTTONS ARE ON.
+            <button type="button" class="post-act" id="admin-lock">[LOCK]</button>
+          </p>
+          <p class="admin-status" id="admin-status" role="status"></p>
+        </div>
+
+        <template id="post-form-tpl">
+          <form class="post-form" novalidate>
+            <div class="post-form-bar">
+              <span class="post-form-title">NEW THREAD</span>
+              <span>ANONYMOUS</span>
+              <button type="button" class="post-close" aria-label="Close reply">×</button>
+            </div>
+            <label>
+              <span class="visually-hidden">Comment</span>
+              <textarea name="body" rows="4" placeholder="say something…" required></textarea>
+            </label>
+            <!-- left empty by people; bots fill it in -->
+            <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="ts-box"></div>
+            <div class="post-form-foot">
+              <span class="post-count">0/2000</span>
+              <button type="submit" class="btn btn-red">POST</button>
+            </div>
+            <p class="post-status" role="status" aria-live="polite"></p>
+          </form>
+        </template>
+      </section>
     </main>
 
     <footer id="contact" class="foot">
@@ -117,5 +172,6 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="comments.js"></script>
 </body>
 </html>

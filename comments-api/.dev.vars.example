@@ -1,0 +1,3 @@
+# Copy to .dev.vars for local development.
+ADMIN_KEY=pick-a-local-test-passphrase
+ALLOWED_ORIGINS=http://localhost:8080,http://localhost:8091

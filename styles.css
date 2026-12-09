@@ -58,6 +58,16 @@ a:hover { color: var(--snow); }
 }
 .skip:focus { top: 8px; }
 
+/* hidden on screen, still read out by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .wrap {
   position: relative;
   z-index: 1;
@@ -291,8 +301,194 @@ h2 {
   color: var(--sage);
 }
 
+/* ---------- comments (4chan style: everyone is Anonymous) ---------- */
+.comments { max-width: 640px; margin: 44px auto 0; }
+
+/* the post box looks like a little player window */
+.post-form {
+  background: var(--black);
+  border: 1px solid var(--oxblood);
+  box-shadow: 4px 4px 0 #000;
+}
+.post-form-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  padding: 0 2px 0 8px;
+  background: var(--oxblood);
+  font-family: Silkscreen, monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--cream);
+}
+.post-form-title { flex: 1 1 auto; }
+.post-close {
+  width: 24px;
+  height: 20px;
+  padding: 0;
+  background: var(--ember);
+  border: 1px solid var(--crimson);
+  color: var(--cream);
+  font: 14px/1 Tahoma, Verdana, sans-serif;
+  cursor: pointer;
+}
+.post-close:hover { background: var(--crimson); color: var(--snow); }
+.post-form label { display: block; }
+.post-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  margin: 0;
+  padding: 10px 12px;
+  resize: vertical;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ember);
+  color: var(--snow);
+  font: 12px/1.5 Tahoma, Verdana, Geneva, sans-serif;
+}
+.post-form textarea::placeholder { color: var(--sage); }
+.post-form textarea:focus { outline: 1px solid var(--red); outline-offset: -1px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ts-box { padding: 8px 12px 0; }
+.ts-box:empty { display: none; }
+.post-form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px 10px;
+}
+.post-count { font-family: VT323, monospace; font-size: 18px; color: var(--sage); }
+.post-count.is-near { color: var(--red); }
+.post-form .btn { border-color: var(--crimson); cursor: pointer; font-family: inherit; }
+.post-form .btn:disabled { opacity: .6; cursor: wait; }
+.post-status {
+  margin: 0;
+  padding: 0 12px 10px;
+  font-family: VT323, monospace;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+.post-status:empty { display: none; }
+.post-status.is-error { color: var(--red); }
+
+.comments-count {
+  margin: 24px 0 8px;
+  font-family: Silkscreen, monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sage);
+}
+.comments-msg {
+  margin: 18px 0;
+  text-align: center;
+  font-family: VT323, monospace;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--gold);
+}
+.comments-msg .post-act { font-size: 16px; }
+
+.threads:not(:empty) { border-top: 1px solid var(--ember); }
+.thread { padding: 12px 0 14px; border-bottom: 1px solid var(--ember); }
+.post-head { font-size: 11px; line-height: 1.7; color: var(--cream); }
+.post-name { font-weight: bold; color: var(--gold); }
+.post-no { color: var(--cream); text-decoration: none; }
+.post-no:hover { color: var(--snow); text-decoration: underline; }
+.post-act {
+  padding: 2px 1px;
+  background: none;
+  border: 0;
+  color: var(--sage);
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.post-act:hover { color: var(--snow); }
+.post-del { display: none; color: var(--red); }
+.comments.is-admin .post-del { display: inline; }
+.comments.is-closed .post-act[data-act="reply"] { display: none; }
+/* what people typed, shown exactly as typed */
+.post-body {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.gt { color: var(--sage); }                    /* >greentext */
+.post-ref { color: var(--red); }               /* >>123 */
+.post-ref:hover { color: var(--snow); }
+
+/* replies: boxed, with 4chan's little >> arrows */
+.reply {
+  position: relative;
+  margin: 6px 0 0 24px;
+  padding: 5px 10px 8px;
+  background: var(--black);
+  border: 1px solid var(--ember);
+}
+.reply::before {
+  content: '>>' / '';
+  position: absolute;
+  left: -22px;
+  top: 4px;
+  font-family: VT323, monospace;
+  font-size: 16px;
+  color: var(--crimson);
+}
+.thread > .post-form { margin: 10px 0 0 24px; box-shadow: none; }
+.post.is-hl { animation: post-hl 1.8s ease-out; }
+@keyframes post-hl { from { background-color: var(--oxblood); } }
+
+.comments-older { display: block; margin: 14px auto 0; background: none; cursor: pointer; font-family: inherit; }
+.comments-older[hidden] { display: none; }
+.comments-note {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.7;
+  letter-spacing: .5px;
+  color: var(--sage);
+}
+
+/* admin: only shown when the address ends in #admin */
+.admin-bar {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border: 1px dashed var(--oxblood);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.admin-login { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.admin-login[hidden] { display: none; }
+.admin-login label { color: var(--sage); }
+.admin-login input {
+  flex: 1 1 160px;
+  height: 36px;
+  padding: 0 8px;
+  background: var(--black);
+  border: 1px solid var(--oxblood);
+  color: var(--snow);
+  font: inherit;
+}
+.admin-login .btn { line-height: 34px; background: none; cursor: pointer; font-family: inherit; }
+.admin-on { margin: 0; color: var(--red); }
+.admin-on .post-act { color: var(--cream); }
+.admin-status { margin: 4px 0 0; color: var(--gold); }
+.admin-status:empty { display: none; }
+
 /* ---------- phones ---------- */
 @media (max-width: 560px) {
+  .reply { margin-left: 16px; }
+  .reply::before { left: -16px; font-size: 14px; }
+  .thread > .post-form { margin-left: 0; }
+  /* 16px stops iPhones zooming in when you tap the box */
+  .post-form textarea, .admin-login input { font-size: 16px; }
   .top { justify-content: center; }
   .top nav { justify-content: center; }
   .tracks { grid-template-columns: minmax(0, 1fr); }

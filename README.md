@@ -1,7 +1,8 @@
 # How the Hitclub Stole Christmas — site
 
 A static one-page site for the Hitclub Records Christmas compilation (out December 18, 2026).
-There's no build step: `index.html`, `styles.css` and `script.js` are the whole site.
+There's no build step: `index.html`, `styles.css`, `script.js` and `comments.js` are the whole site.
+The comments are stored by a separate small API in `comments-api/` (see [Comments](#comments)).
 
 ## Run it locally
 
@@ -38,6 +39,57 @@ Tracks without a `src` show "NO PREVIEW YET — OUT 12.18" when played.
 Track titles and artist names appear exactly as written in `TRACKS` (no forced capitals), so copy them carefully.
 The rest of the design (headings, menu, buttons) is in capitals on purpose.
 The countdown under the title switches to "OUT NOW" at midnight on December 18 in each visitor's time zone.
+
+## Comments
+
+The comments at the bottom of the page work like 4chan: everyone posts as "Anonymous",
+top-level posts start threads, and replies go one level deep. Lines starting with `>` show as
+greentext, and `>>12` links to post No.12.
+
+GitHub Pages can't store anything, so the comments live in a small API in `comments-api/`:
+a Cloudflare Worker with a D1 (SQLite) database, both on Cloudflare's free plan. `comments.js`
+reads its address from `data-api` on `<section id="comments">` in `index.html`.
+
+Built-in spam limits: one post per visitor every 15 seconds and 20 an hour, 300 an hour for the
+whole site, no links, no repeating the same post, 2000 characters max, a hidden trap field for bots,
+and posts only accepted from the site itself. To enforce these the API keeps a scrambled IP for
+24 hours, then erases it.
+
+### Deleting posts
+
+Open https://howthehitclubstolechristmas.com/#admin, enter the admin key and press UNLOCK.
+Every post gets a `[DELETE]` button (deleting a thread deletes its replies too). The browser
+remembers the key until you press `[LOCK]`.
+
+### Closing comments
+
+Set `"READ_ONLY": "true"` in `comments-api/wrangler.jsonc` and run `npm run deploy` in
+`comments-api/`. Old posts stay up; nobody can post.
+
+### Turning on a bot check (if spam gets through)
+
+In the Cloudflare dashboard, go to Turnstile, add a widget for `howthehitclubstolechristmas.com`
+and pick "Invisible". Put its site key in `TURNSTILE_SITE_KEY` in `wrangler.jsonc`, then run
+`npx wrangler secret put TURNSTILE_SECRET` and paste its secret key, then `npm run deploy`.
+The page picks it up by itself.
+
+### Setting it up the first time
+
+You need Node.js and a free Cloudflare account. In a terminal, in `comments-api/`:
+
+1. `npm install`
+2. `npx wrangler login`, then allow access in the browser window that opens.
+3. `npx wrangler d1 create hitclub-comments` and copy the `database_id` it prints into `wrangler.jsonc`.
+4. `npm run db:remote` to create the tables.
+5. `npm run deploy`. It prints the API's address, like `https://hitclub-comments.<name>.workers.dev`.
+6. `npx wrangler secret put ADMIN_KEY` and type a long passphrase. It's never stored in this repo.
+7. Put the address from step 5 in `data-api` in `index.html` and push to `main`.
+
+### Running it on your computer
+
+In `comments-api/`: copy `.dev.vars.example` to `.dev.vars` and choose a local admin key, then run
+`npm run db:local` once and `npm run dev`. The API runs at http://localhost:8787. With the site
+running at http://localhost:8080 the page uses the local API automatically.
 
 ## Files
 
