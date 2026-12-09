@@ -38,7 +38,6 @@
         <a href="#listen">listen</a>
         <a href="#signup">sign up</a>
         <a href="#list">the list</a>
-        <a href="#info">info</a>
         <a href="#comments">comments</a>
         <a href="#contact">contact</a>
       </nav>
@@ -101,7 +100,7 @@
 
       <section id="signup" class="signup" aria-labelledby="signup-title">
         <h2 id="signup-title">+ GET ON THE NICE LIST +</h2>
-        <p class="signup-blurb">leave your email and we'll let you know the moment the comp is out. no spam.</p>
+        <p class="signup-blurb">leave your email and we'll let you know the moment the comp is out.</p>
         <!-- Our form only collects the address (it has no name, so nothing is sent
              without JavaScript). script.js hands it to EmailOctopus's form below. -->
         <form class="signup-form" id="signup-form">
@@ -128,16 +127,6 @@
         <div class="tracks" id="tracks"></div>
       </section>
 
-      <section id="info" class="info" aria-labelledby="info-title">
-        <h2 id="info-title">+ INFO +</h2>
-        <dl>
-          <div><dt>title</dt><dd>How the Hitclub Stole Christmas</dd></div>
-          <div><dt>label</dt><dd>Hitclub Records</dd></div>
-          <div><dt>artists</dt><dd>14</dd></div>
-          <div><dt>out</dt><dd><time datetime="2026-12-18">December 18, 2026</time></dd></div>
-        </dl>
-      </section>
-
       <!-- Anonymous comments. comments.js loads them from the API at data-api
            (comments-api/ in this repo) once the visitor scrolls near. -->
       <section id="comments" class="comments" aria-labelledby="comments-title"
@@ -149,11 +138,6 @@
         <noscript><p class="comments-msg">TURN ON JAVASCRIPT TO SEE THE COMMENTS.</p></noscript>
         <div class="threads" id="threads"></div>
         <button type="button" class="btn comments-older" id="comments-older" hidden>LOAD OLDER</button>
-        <p class="comments-note">
-          everyone posts as Anonymous. no links. be nice to the artists.
-          to keep spam out we keep a scrambled copy of your IP address for 24 hours, then erase it.
-          to get a post taken down, use the contact link below.
-        </p>
 
         <!-- Shown when the address ends in #admin. The key turns on the delete buttons. -->
         <div class="admin-bar" id="admin" hidden>
@@ -195,7 +179,6 @@
 
     <footer id="contact" class="foot">
       <span>© 2026 HITCLUB RECORDS</span>
-      <span>+ + + no santas were harmed + + +</span>
       <a href="mailto:HQ@hitclubrecords.com">contact</a>
     </footer>
   </div>
