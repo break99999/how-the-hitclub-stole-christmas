@@ -40,6 +40,16 @@ Track titles and artist names appear exactly as written in `TRACKS` (no forced c
 The rest of the design (headings, menu, buttons) is in capitals on purpose.
 The countdown under the title switches to "OUT NOW" at midnight on December 18 in each visitor's time zone.
 
+## Newsletter sign-up
+
+The "GET ON THE NICE LIST" box adds people to the Contacts in the hitclubrecords EmailOctopus account (free plan).
+EmailOctopus's own form loads hidden at the bottom of that section (the `<script>` in `#eo-engine`, from Grow → Add to your website),
+because it brings the reCAPTCHA spam check. `script.js` copies the address into it, submits it,
+and shows EmailOctopus's answer in the site's style.
+If you rebuild the form in EmailOctopus, paste the new `<script>` into `#eo-engine` in place of the old one.
+
+To email everyone on release day, make a campaign under Campaigns and schedule it for December 18.
+
 ## Comments
 
 The comments at the bottom of the page work like 4chan: everyone posts as "Anonymous",

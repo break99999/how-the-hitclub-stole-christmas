@@ -163,6 +163,87 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
   select(0, false);
 })();
 
+/* ---------------- newsletter signup (EmailOctopus) ---------------- */
+// EmailOctopus's own form loads off screen inside #eo-engine and brings
+// its reCAPTCHA spam check with it. Our form, styled like the rest of
+// the site, hands it the address, submits it and shows what it says back.
+(function signup() {
+  const form = $('signup-form');
+  const engine = $('eo-engine');
+  if (!form || !engine) return;
+  const input = $('signup-email');
+  const button = form.querySelector('button');
+  const status = $('signup-status');
+  let tried = false;
+  let timer = 0;
+
+  function show(msg, isError) {
+    status.textContent = msg;
+    status.classList.toggle('is-error', !!isError);
+  }
+  function settle() {
+    clearTimeout(timer);
+    button.disabled = false;
+  }
+
+  // Keep the hidden form out of the tab order, and pass its error messages on.
+  new MutationObserver(() => {
+    engine.querySelectorAll('a, input, button, iframe, textarea').forEach((el) => {
+      if (el.getAttribute('tabindex') !== '-1') el.setAttribute('tabindex', '-1');
+    });
+    const err = engine.querySelector('.emailoctopus-error-message');
+    const msg = err && err.textContent.trim();
+    if (tried && msg && !form.hidden) {
+      show(msg.toUpperCase(), true);
+      settle();
+    }
+  }).observe(engine, { childList: true, subtree: true, characterData: true });
+
+  document.addEventListener('emailoctopus:form.success', (e) => {
+    settle();
+    const contact = (e.detail && e.detail.contact) || {};
+    form.reset();
+    form.hidden = true;
+    show(String(contact.status).toLowerCase() === 'pending'
+      ? 'ALMOST THERE: CHECK YOUR INBOX TO CONFIRM.'
+      : "YOU'RE ON THE LIST. SEE YOU 12.18.");
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    const email = input.value.trim();
+    if (!/\S+@\S+\.\S+/.test(email)) { // the same check EmailOctopus makes
+      show("THAT EMAIL DOESN'T LOOK RIGHT.", true);
+      input.focus();
+      return;
+    }
+    const eo = engine.querySelector('form');
+    if (!eo) {
+      show('STILL LOADING. TRY AGAIN IN A SECOND.', true);
+      return;
+    }
+    // Start clean: no old error message, and a fresh spam-check token.
+    const err = engine.querySelector('.emailoctopus-error-message');
+    if (err) err.textContent = '';
+    eo.querySelectorAll('[name="recaptcha-response"]').forEach((el) => el.remove());
+    if (window.grecaptcha && eo.dataset.recaptchaWidgetId !== undefined) {
+      try { window.grecaptcha.reset(eo.dataset.recaptchaWidgetId); } catch (_) { /* not ready yet */ }
+    }
+    eo.querySelector('input[type=email]').value = email;
+
+    tried = true;
+    button.disabled = true;
+    show('SENDING…');
+    timer = setTimeout(() => {
+      show('NO ANSWER FROM THE SIGN-UP SERVICE. TRY AGAIN.', true);
+      button.disabled = false;
+    }, 60000);
+    // EmailOctopus's script listens for this, runs reCAPTCHA, then sends the address.
+    eo.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  });
+})();
+
 /* ---------------- release countdown ---------------- */
 (function countdown() {
   const line = $('release-line');

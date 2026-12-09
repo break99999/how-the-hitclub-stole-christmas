@@ -36,6 +36,7 @@
       <span class="logo">HITCLUB RECORDS</span>
       <nav aria-label="Main">
         <a href="#listen">listen</a>
+        <a href="#signup">sign up</a>
         <a href="#list">the list</a>
         <a href="#info">info</a>
         <a href="#comments">comments</a>
@@ -90,6 +91,30 @@
             <a href="#" class="btn">BUY</a>
             <a href="#" class="btn btn-red">STREAM</a>
           </div>
+        </div>
+      </section>
+
+      <section id="signup" class="signup" aria-labelledby="signup-title">
+        <h2 id="signup-title">+ GET ON THE NICE LIST +</h2>
+        <p class="signup-blurb">leave your email and we'll let you know the moment the comp is out. no spam.</p>
+        <!-- Our form only collects the address (it has no name, so nothing is sent
+             without JavaScript). script.js hands it to EmailOctopus's form below. -->
+        <form class="signup-form" id="signup-form">
+          <label for="signup-email" class="visually-hidden">Email address</label>
+          <input id="signup-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button type="submit" class="btn btn-red">SIGN ME UP</button>
+        </form>
+        <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
+        <noscript><p class="signup-status">TURN ON JAVASCRIPT TO SIGN UP.</p></noscript>
+        <p class="signup-note">
+          powered by <a href="https://emailoctopus.com/?utm_source=powered_by_form&amp;utm_medium=user_referral" target="_blank" rel="noopener">EmailOctopus</a>.
+          protected by reCAPTCHA: Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>
+          and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">terms</a> apply.
+        </p>
+        <!-- EmailOctopus's own sign-up form (from Grow → Add to your website), kept off screen.
+             It brings the reCAPTCHA spam check; script.js fills it in and submits it. -->
+        <div class="eo-engine visually-hidden" id="eo-engine" aria-hidden="true">
+          <script async src="https://eomail5.com/form/90cae0fa-f32d-11f1-bab0-9d7315eae2d2.js" data-form="90cae0fa-f32d-11f1-bab0-9d7315eae2d2"></script>
         </div>
       </section>
 
