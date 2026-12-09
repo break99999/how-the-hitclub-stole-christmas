@@ -7,7 +7,7 @@
 // player will play it; tracks without one show "no preview yet".
 // ---------------------------------------------------------------
 const TRACKS = [
-  { title: 'it’s a wonderful life',                    artist: 'healer',            src: '' },
+  { title: 'it’s a wonderful life',                    artist: 'Healer',            src: '' },
   { title: 'it’s christmas!',                          artist: 'h4rtbrkr',          src: '' },
   { title: 'Bury Me Alive in Coal',                    artist: 'Untender',          src: '' },
   { title: 'snowday!',                                 artist: 'Hermit of Babylon', src: '' },
