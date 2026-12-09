@@ -212,6 +212,7 @@ h1 {
 .player.is-playing .ctl .icon-play { display: none; }
 .player.is-playing .ctl .icon-pause { display: block; }
 .buy { display: flex; gap: 4px; }
+.buy[hidden] { display: none; }
 .btn {
   line-height: 44px;
   padding: 0 12px;

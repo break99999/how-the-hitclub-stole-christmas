@@ -17,8 +17,9 @@ Then open http://localhost:8080.
 | What | Where |
 | --- | --- |
 | Audio previews | put files in `audio/` and set each track's `src` in `TRACKS` at the top of `script.js`, e.g. `'audio/01-healer.mp3'` |
-| BUY / STREAM links | `index.html`, the two `href="#"` links in the player (marked `TODO`) |
-| Contact e-mail | `index.html`, `mailto:[EMAIL]` in the footer |
+| BUY / STREAM links | `index.html`, the two `href="#"` links in the player. The buttons are hidden until then: once the links are in, delete `hidden` from `<div class="buy" id="buy" hidden>` |
+
+The footer's contact link goes to HQ@hitclubrecords.com (a Proton mailbox).
 
 ## Hosting
 

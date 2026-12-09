@@ -113,7 +113,9 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
 
   function noPreview() {
     setStatus('NO PREVIEW');
-    flash(Date.now() < RELEASE ? 'NO PREVIEW YET — OUT 12.18' : 'NO PREVIEW — STREAM IT BELOW');
+    const canStream = !$('buy').hidden;
+    flash(Date.now() < RELEASE ? 'NO PREVIEW YET — OUT 12.18'
+      : canStream ? 'NO PREVIEW — STREAM IT BELOW' : 'NO PREVIEW');
   }
 
   function play() {
