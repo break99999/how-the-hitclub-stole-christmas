@@ -14,7 +14,7 @@ const TRACKS = [
   { title: 'this december',                            artist: 'cosolus',           src: '' },
   { title: 'christmas party',                          artist: 'bleeder',           src: '' },
   { title: 'your cold heart',                          artist: 'GULP!',             src: '' },
-  { title: 'Blood on the Snow',                        artist: 'Sovlbird',          src: '' },
+  { title: 'Blood on the Snow',                        artist: 'SOVLBIRD',          src: '' },
   { title: 'eyes wide shut',                           artist: 'a clean break',     src: '' },
   { title: 'i’m painting my walls blehh for christmas', artist: 'blehh',             src: '' },
   { title: 'gay love song.wav',                        artist: 'mil3karton',        src: '' },
