@@ -1,7 +1,7 @@
 {
   "name": "hitclub-comments",
   "private": true,
-  "description": "Anonymous comments API for howthehitclubstolechristmas.com (Cloudflare Worker + D1)",
+  "description": "Comments API for howthehitclubstolechristmas.com and the hitclubrecords.com guestbook (Cloudflare Worker + D1)",
   "scripts": {
     "dev": "wrangler dev",
     "db:local": "wrangler d1 migrations apply DB --local",

@@ -61,6 +61,12 @@ GitHub Pages can't store anything, so the comments live in a small API in `comme
 a Cloudflare Worker with a D1 (SQLite) database, both on Cloudflare's free plan. `comments.js`
 reads its address from `data-api` on `<section id="comments">` in `index.html`.
 
+The same API also runs the guestbook on hitclubrecords.com (the `Hitclub Records` folder next
+to this one). Posts are kept apart by board: `album` for these comments (everyone Anonymous)
+and `guestbook` for the label site (people sign with a name, no replies). The rules for each
+board are in `BOARDS` at the top of `comments-api/src/index.js`; `ALLOWED_ORIGINS` in
+`comments-api/wrangler.jsonc` lists both sites. One admin key deletes posts on both.
+
 Built-in spam limits: one post per visitor every 15 seconds and 20 an hour, 300 an hour for the
 whole site, no links, no repeating the same post, 2000 characters max, a hidden trap field for bots,
 and posts only accepted from the site itself. To enforce these the API keeps a scrambled IP for
@@ -75,7 +81,7 @@ remembers the key until you press `[LOCK]`.
 ### Closing comments
 
 Set `"READ_ONLY": "true"` in `comments-api/wrangler.jsonc` and run `npm run deploy` in
-`comments-api/`. Old posts stay up; nobody can post.
+`comments-api/`. Old posts stay up; nobody can post. This closes the hitclubrecords.com guestbook too.
 
 ### Turning on a bot check (if spam gets through)
 

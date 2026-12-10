@@ -20,8 +20,8 @@
 
   "vars": {
     // Sites allowed to call the API from a browser, comma-separated.
-    "ALLOWED_ORIGINS": "https://howthehitclubstolechristmas.com,https://www.howthehitclubstolechristmas.com",
-    // "true" closes comments: old ones stay visible, nobody can post.
+    "ALLOWED_ORIGINS": "https://howthehitclubstolechristmas.com,https://www.howthehitclubstolechristmas.com,https://hitclubrecords.com,https://www.hitclubrecords.com",
+    // "true" closes the album comments and the guestbook: old posts stay visible, nobody can post.
     "READ_ONLY": "false",
     // Optional Cloudflare Turnstile bot check. Put the widget's site key here and
     // its secret key in the TURNSTILE_SECRET secret. Leave empty to turn it off.

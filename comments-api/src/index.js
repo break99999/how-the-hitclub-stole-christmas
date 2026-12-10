@@ -1,19 +1,28 @@
 /**
  * Hitclub comments API: a Cloudflare Worker with a D1 (SQLite) database.
  *
- *   GET    /posts?before=ID   newest threads first, 30 at a time, each with all its replies
- *   POST   /posts             { body, parent_id?, website?, turnstile? }  ->  { post }
- *   DELETE /posts/ID          admin only: deletes a post (a thread takes its replies with it)
- *   GET    /admin             admin only: 204 if the key is right, 401 if not
+ *   GET    /posts?board=B&before=ID   newest threads first, 30 at a time, each with all its replies
+ *   POST   /posts                     { board?, name?, body, parent_id?, website?, turnstile? }  ->  { post }
+ *   DELETE /posts/ID                  admin only: deletes a post (a thread takes its replies with it)
+ *   GET    /admin                     admin only: 204 if the key is right, 401 if not
  *
- * Everyone is "Anonymous": nothing about the poster is stored except a
- * scrambled IP address, kept for 24 hours to enforce the rate limits.
+ * Boards keep each site's posts apart (see BOARDS). Leaving `board` out means
+ * "album". On the album everyone is "Anonymous"; the guestbook stores the name
+ * people sign with. Apart from that, nothing about the poster is stored except
+ * a scrambled IP address, kept for 24 hours to enforce the rate limits.
  */
 
+const BOARDS = {
+  // the comments on howthehitclubstolechristmas.com
+  album: { names: false, replies: true, maxChars: 2000, maxLines: 50, closed: 'COMMENTS ARE CLOSED.' },
+  // the guestbook on hitclubrecords.com
+  guestbook: { names: true, replies: false, maxChars: 1000, maxLines: 20, closed: 'THE GUESTBOOK IS CLOSED.' },
+};
+const DEFAULT_BOARD = 'album';
+
 const PAGE_SIZE = 30;
-const MAX_CHARS = 2000;
-const MAX_LINES = 50;
-const MIN_GAP_MS = 15_000;        // one post per visitor every 15 seconds
+const MAX_NAME = 40;
+const MIN_GAP_MS = 15_000;        // one post per visitor every 15 seconds (all boards together)
 const MAX_PER_HOUR = 20;          // per visitor
 const MAX_PER_HOUR_ALL = 300;     // across the whole site: a brake on floods
 const HOUR = 3_600_000;
@@ -70,15 +79,18 @@ async function route(request, env, ctx) {
 /* ---------------- reading ---------------- */
 
 async function listPosts(url, env) {
+  const board = boardName(url.searchParams.get('board'));
+  if (!board) return json({ error: 'NOT FOUND.' }, 404);
   const before = Number(url.searchParams.get('before')) || Number.MAX_SAFE_INTEGER;
 
   const [threadRows, totalRow] = await env.DB.batch([
     env.DB.prepare(
-      'SELECT id, body, created_at FROM posts WHERE parent_id IS NULL AND id < ?1 ORDER BY id DESC LIMIT ?2'
-    ).bind(before, PAGE_SIZE + 1),
-    env.DB.prepare('SELECT COUNT(*) AS n FROM posts'),
+      'SELECT id, name, body, created_at FROM posts WHERE board = ?3 AND parent_id IS NULL AND id < ?1 ORDER BY id DESC LIMIT ?2'
+    ).bind(before, PAGE_SIZE + 1, board),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM posts WHERE board = ?1').bind(board),
   ]);
   const threads = threadRows.results;
+  if (!BOARDS[board].names) threads.forEach((t) => delete t.name);
   const more = threads.length > PAGE_SIZE;
   if (more) threads.pop();
 
@@ -102,7 +114,6 @@ async function listPosts(url, env) {
 /* ---------------- posting ---------------- */
 
 async function createPost(request, env, ctx) {
-  if (env.READ_ONLY === 'true') return json({ error: 'COMMENTS ARE CLOSED.' }, 403);
   if (!(request.headers.get('Content-Type') || '').includes('application/json')) {
     return json({ error: 'COULD NOT POST.' }, 415);
   }
@@ -112,6 +123,11 @@ async function createPost(request, env, ctx) {
   try { data = JSON.parse(raw); } catch { data = null; }
   if (!data || typeof data !== 'object') return json({ error: 'COULD NOT POST.' }, 400);
 
+  const board = boardName(data.board);
+  if (!board) return json({ error: 'COULD NOT POST.' }, 400);
+  const rules = BOARDS[board];
+  if (env.READ_ONLY === 'true') return json({ error: rules.closed }, 403);
+
   // Honeypot: a field people never see. Only bots fill it in.
   if (data.website) return json({ error: 'COULD NOT POST.' }, 400);
 
@@ -120,18 +136,28 @@ async function createPost(request, env, ctx) {
     return json({ error: 'BOT CHECK FAILED. TRY AGAIN.' }, 403);
   }
 
+  // Names: one line, only on boards that use them (the album stays Anonymous).
+  let name = null;
+  if (rules.names) {
+    name = clean(data.name).replace(/\s+/g, ' ');
+    if (!name) return json({ error: 'WRITE YOUR NAME FIRST.' }, 400);
+    if (name.length > MAX_NAME) return json({ error: `YOUR NAME IS TOO LONG (${MAX_NAME} CHARACTERS MAX).` }, 400);
+    if (LINK_RE.test(name)) return json({ error: 'NO LINKS, SORRY.' }, 400);
+  }
+
   const body = clean(data.body);
   if (!body) return json({ error: 'WRITE SOMETHING FIRST.' }, 400);
-  if (body.length > MAX_CHARS) return json({ error: `THAT'S TOO LONG (${MAX_CHARS} CHARACTERS MAX).` }, 400);
-  if (body.split('\n').length > MAX_LINES) return json({ error: 'TOO MANY LINES.' }, 400);
+  if (body.length > rules.maxChars) return json({ error: `THAT'S TOO LONG (${rules.maxChars} CHARACTERS MAX).` }, 400);
+  if (body.split('\n').length > rules.maxLines) return json({ error: 'TOO MANY LINES.' }, 400);
   if (LINK_RE.test(body)) return json({ error: 'NO LINKS, SORRY.' }, 400);
 
-  // Replies always hang off the top-level post (one level of replies).
+  // Replies always hang off the top-level post (one level of replies), on the same board.
   let threadId = null;
   if (data.parent_id != null) {
+    if (!rules.replies) return json({ error: 'COULD NOT POST.' }, 400);
     const pid = Number(data.parent_id);
     if (!Number.isSafeInteger(pid) || pid < 1) return json({ error: 'COULD NOT POST.' }, 400);
-    const parent = await env.DB.prepare('SELECT id, parent_id FROM posts WHERE id = ?1').bind(pid).first();
+    const parent = await env.DB.prepare('SELECT id, parent_id FROM posts WHERE id = ?1 AND board = ?2').bind(pid, board).first();
     if (!parent) return json({ error: 'THAT POST WAS DELETED.' }, 404);
     threadId = parent.parent_id ?? parent.id;
   }
@@ -142,8 +168,8 @@ async function createPost(request, env, ctx) {
       (SELECT COUNT(*) FROM posts WHERE ip_hash = ?1 AND created_at > ?2) AS mine,
       (SELECT MAX(created_at) FROM posts WHERE ip_hash = ?1) AS last,
       (SELECT COUNT(*) FROM posts WHERE created_at > ?2) AS everyone,
-      EXISTS (SELECT 1 FROM posts WHERE ip_hash = ?1 AND body = ?3) AS dupe`)
-    .bind(hash, now - HOUR, body).first();
+      EXISTS (SELECT 1 FROM posts WHERE ip_hash = ?1 AND body = ?3 AND board = ?4) AS dupe`)
+    .bind(hash, now - HOUR, body, board).first();
 
   if (seen.last && now - seen.last < MIN_GAP_MS) {
     const wait = Math.ceil((MIN_GAP_MS - (now - seen.last)) / 1000);
@@ -154,12 +180,13 @@ async function createPost(request, env, ctx) {
   if (seen.dupe) return json({ error: 'YOU ALREADY POSTED THAT.' }, 409);
 
   // Inserts only if the thread still exists (it may be deleted meanwhile).
-  const post = await env.DB.prepare(`INSERT INTO posts (parent_id, body, created_at, ip_hash)
-      SELECT ?1, ?2, ?3, ?4
+  const post = await env.DB.prepare(`INSERT INTO posts (board, name, parent_id, body, created_at, ip_hash)
+      SELECT ?5, ?6, ?1, ?2, ?3, ?4
       WHERE ?1 IS NULL OR EXISTS (SELECT 1 FROM posts WHERE id = ?1 AND parent_id IS NULL)
-      RETURNING id, parent_id, body, created_at`)
-    .bind(threadId, body, now, hash).first();
+      RETURNING id, parent_id, name, body, created_at`)
+    .bind(threadId, body, now, hash, board, name).first();
   if (!post) return json({ error: 'THAT POST WAS DELETED.' }, 404);
+  if (!rules.names) delete post.name;
 
   ctx.waitUntil(eraseOldIpHashes(env, now));
   return json({ post }, 201);
@@ -240,6 +267,12 @@ async function passesTurnstile(env, token, ip) {
 }
 
 /* ---------------- helpers ---------------- */
+
+// The board a request names, "album" if it names none, or null if there's no such board.
+function boardName(value) {
+  if (value == null || value === '') return DEFAULT_BOARD;
+  return typeof value === 'string' && Object.hasOwn(BOARDS, value) ? value : null;
+}
 
 function allowedOrigins(env) {
   return (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
