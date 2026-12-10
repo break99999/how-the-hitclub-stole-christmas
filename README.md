@@ -62,8 +62,10 @@ a Cloudflare Worker with a D1 (SQLite) database, both on Cloudflare's free plan.
 reads its address from `data-api` on `<section id="comments">` in `index.html`.
 
 The same API also runs the guestbook on hitclubrecords.com (the `Hitclub Records` folder next
-to this one). Posts are kept apart by board: `album` for these comments (everyone Anonymous)
-and `guestbook` for the label site (people sign with a name, no replies). The rules for each
+to this one). Posts are kept apart by board: `album` for these comments (everyone Anonymous),
+`guestbook` for the label site (people sign with a name, no replies), and one `artist-SLUG`
+board per artist page on the label site (works like the guestbook; the slugs are in
+`ARTIST_SLUGS`, so a new artist needs a line there and a deploy). The rules for each
 board are in `BOARDS` at the top of `comments-api/src/index.js`; `ALLOWED_ORIGINS` in
 `comments-api/wrangler.jsonc` lists both sites. One admin key deletes posts on both.
 

@@ -7,16 +7,27 @@
  *   GET    /admin                     admin only: 204 if the key is right, 401 if not
  *
  * Boards keep each site's posts apart (see BOARDS). Leaving `board` out means
- * "album". On the album everyone is "Anonymous"; the guestbook stores the name
- * people sign with. Apart from that, nothing about the poster is stored except
+ * "album". On the album everyone is "Anonymous"; the guestbook and the artist
+ * comment walls store the name people sign with. Apart from that, nothing about the poster is stored except
  * a scrambled IP address, kept for 24 hours to enforce the rate limits.
  */
+
+// The artist pages on hitclubrecords.com (artists/SLUG/ there), each with a
+// comment wall on the board "artist-SLUG". When an artist joins, add their
+// slug here and deploy.
+const ARTIST_SLUGS = [
+  'healer', 'h4rtbrkr', 'untender', 'hermit-of-babylon', 'cosolus', 'bleeder', 'gulp',
+  'sovlbird', 'a-clean-break', 'blehh', 'mil3karton', 'slugcat', 'epic-fail', 'dan-desolate',
+];
 
 const BOARDS = {
   // the comments on howthehitclubstolechristmas.com
   album: { names: false, replies: true, maxChars: 2000, maxLines: 50, closed: 'COMMENTS ARE CLOSED.' },
   // the guestbook on hitclubrecords.com
   guestbook: { names: true, replies: false, maxChars: 1000, maxLines: 20, closed: 'THE GUESTBOOK IS CLOSED.' },
+  // the artist comment walls on hitclubrecords.com: like the guestbook
+  ...Object.fromEntries(ARTIST_SLUGS.map((slug) => ['artist-' + slug,
+    { names: true, replies: false, maxChars: 1000, maxLines: 20, closed: 'COMMENTS ARE CLOSED.' }])),
 };
 const DEFAULT_BOARD = 'album';
 
