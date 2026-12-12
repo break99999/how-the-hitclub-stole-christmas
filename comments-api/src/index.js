@@ -18,6 +18,8 @@
 const ARTIST_SLUGS = [
   'healer', 'h4rtbrkr', 'untender', 'hermit-of-babylon', 'cosolus', 'bleeder', 'gulp',
   'sovlbird', 'a-clean-break', 'blehh', 'mil3karton', 'slugcat', 'epic-fail', 'dan-desolate',
+  // on the roster but not on the compilation
+  'sincerely-stacy',
 ];
 
 const BOARDS = {
