@@ -326,6 +326,7 @@ h2 {
   letter-spacing: 1px;
   color: var(--sage);
 }
+.foot-links { display: flex; gap: 16px; }
 
 /* ---------- comments (4chan style: everyone is Anonymous) ---------- */
 .comments { max-width: 640px; margin: 44px auto 0; }
