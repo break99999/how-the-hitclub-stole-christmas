@@ -342,3 +342,46 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
   resize();
   requestAnimationFrame(frame);
 })();
+
+// ---------------------------------------------------------------
+// The CD box. The CD is sold in the label's shop, so its price and
+// stock come from the shop's items.json (item ID below). If that can't
+// be read, the box keeps the price written in index.html. If the shop
+// no longer lists the CD, the box and its menu link are hidden.
+// ---------------------------------------------------------------
+(() => {
+  const box = document.getElementById('cd');
+  if (!box) return;
+  const ITEMS = 'https://hitclubrecords.com/merch/items.json';
+  const ID = 'hcr001-cd';
+
+  fetch(ITEMS)
+    .then((res) => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then((data) => {
+      const cd = (data.items || []).find((item) => item.id === ID);
+      if (!cd || cd.draft) {
+        box.hidden = true;
+        const link = document.querySelector('.top nav a[href="#cd"]');
+        if (link) link.hidden = true;
+        return;
+      }
+      const price = Number(cd.price);
+      if (price > 0) {
+        document.getElementById('cd-price').textContent = new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: String(data.currency || 'usd').toUpperCase(),
+          minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
+        }).format(price);
+      }
+      if (cd.soldOut) {
+        document.getElementById('cd-stock').textContent = 'SOLD OUT';
+        const buy = document.getElementById('cd-buy');
+        buy.textContent = 'SOLD OUT';
+        buy.classList.remove('btn-red');
+      }
+    })
+    .catch((err) => console.warn('CD box: could not read the shop', err));
+})();

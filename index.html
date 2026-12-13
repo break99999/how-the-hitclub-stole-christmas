@@ -37,6 +37,7 @@
       <span class="logo">HITCLUB RECORDS</span>
       <nav aria-label="Main">
         <a href="#listen">listen</a>
+        <a href="#cd">cd</a>
         <a href="#signup">sign up</a>
         <a href="#list">the list</a>
         <a href="#comments">comments</a>
@@ -95,6 +96,30 @@
           <div class="buy" id="buy" hidden>
             <a href="#" class="btn">BUY</a>
             <a href="#" class="btn btn-red">STREAM</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- The CD, sold in the label's shop. script.js reads the shop's items.json,
+           so the price and "sold out" here follow hitclubrecords.com/merch. -->
+      <section id="cd" class="cd" aria-labelledby="cd-title">
+        <h2 id="cd-title">+ GET THE CD +</h2>
+        <div class="cd-box">
+          <div class="player-bar">
+            <span>HITCLUB.CD</span>
+            <span id="cd-stock">IN STOCK</span>
+          </div>
+          <div class="cd-body">
+            <div class="cd-art" aria-hidden="true">
+              <span class="cd-disc"></span>
+              <img src="assets/cover-720.webp" alt="" width="150" height="150" loading="lazy" decoding="async">
+            </div>
+            <div class="cd-info">
+              <p class="cd-name">How the Hitclub Stole Christmas</p>
+              <p class="cd-what">the whole compilation on CD: 14 artists, 14 tracks. packed and mailed by the label, to most countries.</p>
+              <p class="cd-price"><span id="cd-price">$10</span> <span class="cd-ship">+ shipping</span></p>
+              <a class="btn btn-red" id="cd-buy" href="https://hitclubrecords.com/merch/#hcr001-cd">BUY THE CD</a>
+            </div>
           </div>
         </div>
       </section>

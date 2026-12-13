@@ -226,6 +226,79 @@ h1 {
 .btn-red { background: var(--crimson); color: var(--snow); }
 .btn-red:hover { background: var(--glow); }
 
+/* ---------- the CD ---------- */
+.cd { max-width: 540px; margin: 44px auto 0; }
+.cd[hidden] { display: none; }
+.cd-box {
+  background: var(--black);
+  border: 1px solid var(--oxblood);
+  box-shadow: 4px 4px 0 #000;
+}
+.cd-body {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 14px;
+}
+/* the cover, with the disc sliding out from behind it */
+.cd-art {
+  position: relative;
+  flex: none;
+  width: 150px;
+  height: 150px;
+  margin-right: 46px;
+}
+.cd-art img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--crimson);
+  box-shadow: 0 0 24px rgba(200, 36, 43, .35);
+}
+.cd-disc {
+  position: absolute;
+  top: 7px;
+  left: 54px;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle,
+      var(--black) 0 8px,
+      rgba(244, 241, 234, .55) 8px 9px,
+      rgba(244, 241, 234, .12) 9px 21px,
+      rgba(0, 0, 0, .35) 21px 22px,
+      transparent 22px),
+    conic-gradient(from 20deg,
+      #cfc8b8, var(--snow), var(--sage), #e3b9ad, var(--gold),
+      var(--snow), #b8c2bb, #cfc8b8, var(--snow), #d9b0a8, #cfc8b8);
+  box-shadow: 0 0 0 1px var(--oxblood), 2px 2px 0 #000;
+  transition: transform .45s ease;
+}
+.cd-box:hover .cd-disc { transform: translateX(12px) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .cd-disc { transition: none; } }
+.cd-info { flex: 1 1 auto; min-width: 0; }
+.cd-name {
+  margin: 0;
+  font-family: 'Pinyon Script', cursive;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--snow);
+  text-shadow: 0 0 6px rgba(200, 36, 43, .8);
+}
+.cd-what { margin: 6px 0 0; font-size: 12px; color: var(--cream); }
+.cd-price {
+  margin: 6px 0 10px;
+  font-family: VT323, monospace;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--gold);
+}
+.cd-ship { font-size: 18px; color: var(--sage); }
+.cd-info .btn { display: inline-block; }
+
 /* ---------- newsletter signup ---------- */
 .signup { max-width: 540px; margin: 44px auto 0; text-align: center; }
 .signup-blurb { margin: 0 0 12px; font-size: 12px; color: var(--cream); }
@@ -514,5 +587,6 @@ h2 {
   .tracks ol + ol { border-top: 0; }
   .controls { justify-content: center; }
   .signup-form { flex-direction: column; }
+  .cd-body { flex-direction: column; text-align: center; }
   .foot { flex-direction: column; align-items: center; text-align: center; }
 }
