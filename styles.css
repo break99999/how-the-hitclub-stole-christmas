@@ -150,6 +150,12 @@ h1 {
   letter-spacing: 2px;
   color: var(--red);
 }
+.presale {
+  margin-top: 18px;
+  padding: 0 28px;
+  border-color: var(--crimson);
+  box-shadow: 4px 4px 0 #000;
+}
 
 /* ---------- player ---------- */
 .player {
