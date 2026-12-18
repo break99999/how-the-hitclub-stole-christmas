@@ -36,7 +36,9 @@ DNS is managed at Squarespace Domains:
 | AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
 | CNAME | www | break99999.github.io |
 
-Tracks without a `src` show "NO PREVIEW YET — OUT 12.18" when played.
+Each track's `src` in `TRACKS` is its 15-second preview in `audio/` (MP3, 160 kb/s, levelled to -14 LUFS
+with a 1.5 s fade-out; picked by ear from the masters on 2026-12-17). hitclubrecords.com's player plays the
+same files from here, so keep their names. Tracks without a `src` show "NO PREVIEW YET — OUT 12.18" when played.
 Track titles and artist names appear exactly as written in `TRACKS` (no forced capitals), so copy them carefully.
 The rest of the design (headings, menu, buttons) is in capitals on purpose.
 At midnight EST on December 18 (`RELEASE` in `script.js`) the page switches itself to its "out now" version,

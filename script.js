@@ -3,24 +3,24 @@
 // ---------------------------------------------------------------
 // Tracklist, in album order. Titles and artists are shown exactly as
 // written here (no forced capitals), so keep the spelling as-is.
-// Point `src` at an audio file (e.g. 'audio/01-healer.mp3') and the
-// player will play it; tracks without one show "no preview yet".
+// `src` is each track's 15-second preview in audio/ (picked 2026-12-17);
+// tracks without one show "no preview yet".
 // ---------------------------------------------------------------
 const TRACKS = [
-  { title: 'it’s a wonderful life',                    artist: 'Healer',            src: '' },
-  { title: 'it’s christmas!',                          artist: 'h4rtbrkr',          src: '' },
-  { title: 'Bury Me Alive in Coal',                    artist: 'Untender',          src: '' },
-  { title: 'snowday!',                                 artist: 'Hermit of Babylon', src: '' },
-  { title: 'this december',                            artist: 'cosolus',           src: '' },
-  { title: 'christmas party',                          artist: 'bleeder',           src: '' },
-  { title: 'your cold heart',                          artist: 'GULP!',             src: '' },
-  { title: 'Blood on the Snow',                        artist: 'SOVLBIRD',          src: '' },
-  { title: 'eyes wide shut',                           artist: 'a clean break',     src: '' },
-  { title: 'i’m painting my walls blehh for christmas', artist: 'blehh',             src: '' },
-  { title: 'gay love song.wav',                        artist: 'mil3karton',        src: '' },
-  { title: 'Healer Hit His Head',                      artist: 'Slugcat',           src: '' },
-  { title: 'Frostbiter',                               artist: 'epic fail',         src: '' },
-  { title: 'christmas',                                artist: 'Dan Desolate',      src: '' },
+  { title: 'it’s a wonderful life',                    artist: 'Healer',            src: 'audio/01-healer.mp3' },
+  { title: 'it’s christmas!',                          artist: 'h4rtbrkr',          src: 'audio/02-h4rtbrkr.mp3' },
+  { title: 'Bury Me Alive in Coal',                    artist: 'Untender',          src: 'audio/03-untender.mp3' },
+  { title: 'snowday!',                                 artist: 'Hermit of Babylon', src: 'audio/04-hermit-of-babylon.mp3' },
+  { title: 'this december',                            artist: 'cosolus',           src: 'audio/05-cosolus.mp3' },
+  { title: 'christmas party',                          artist: 'bleeder',           src: 'audio/06-bleeder.mp3' },
+  { title: 'your cold heart',                          artist: 'GULP!',             src: 'audio/07-gulp.mp3' },
+  { title: 'Blood on the Snow',                        artist: 'SOVLBIRD',          src: 'audio/08-sovlbird.mp3' },
+  { title: 'eyes wide shut',                           artist: 'a clean break',     src: 'audio/09-a-clean-break.mp3' },
+  { title: 'i’m painting my walls blehh for christmas', artist: 'blehh',             src: 'audio/10-blehh.mp3' },
+  { title: 'gay love song.wav',                        artist: 'mil3karton',        src: 'audio/11-mil3karton.mp3' },
+  { title: 'Healer Hit His Head',                      artist: 'Slugcat',           src: 'audio/12-slugcat.mp3' },
+  { title: 'Frostbiter',                               artist: 'epic fail',         src: 'audio/13-epic-fail.mp3' },
+  { title: 'christmas',                                artist: 'Dan Desolate',      src: 'audio/14-dan-desolate.mp3' },
 ];
 
 // Release: midnight at the start of December 18 in New York (EST, UTC-5).
