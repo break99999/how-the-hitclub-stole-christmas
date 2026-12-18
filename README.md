@@ -39,7 +39,12 @@ DNS is managed at Squarespace Domains:
 Tracks without a `src` show "NO PREVIEW YET — OUT 12.18" when played.
 Track titles and artist names appear exactly as written in `TRACKS` (no forced capitals), so copy them carefully.
 The rest of the design (headings, menu, buttons) is in capitals on purpose.
-The countdown under the title switches to "OUT NOW" at midnight on December 18 in each visitor's time zone.
+At midnight EST on December 18 (`RELEASE` in `script.js`) the page switches itself to its "out now" version,
+the same moment for every visitor, with no deploy: the countdown hides, the release line says "OUT NOW",
+PRESALE becomes LISTEN NOW, the BUY (CD) and STREAM buttons appear in the player, and the sign-up line
+drops "the moment the comp is out". The after-release wording is in `index.html` (`data-after="…"` holds
+an element's text after release; `data-after-only` elements stay hidden until then).
+Add `?outnow` to the address to see the after-release page early.
 
 ## Newsletter sign-up
 

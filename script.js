@@ -23,8 +23,14 @@ const TRACKS = [
   { title: 'christmas',                                artist: 'Dan Desolate',      src: '' },
 ];
 
-// Midnight at the start of release day, in the visitor's own time zone.
-const RELEASE = new Date(2026, 11, 18, 0, 0, 0);
+// Release: midnight at the start of December 18 in New York (EST, UTC-5).
+// It's the same moment for every visitor, wherever they are. At that moment
+// the page switches itself to its "out now" version (see "release switch"
+// below), so nothing has to be deployed at midnight.
+const RELEASE = new Date('2026-12-18T00:00:00-05:00');
+// Add ?outnow to the address to see the page as it will look after release.
+const PREVIEW_OUT = new URLSearchParams(location.search).has('outnow');
+const isOut = () => PREVIEW_OUT || Date.now() >= RELEASE;
 
 const $ = (id) => document.getElementById(id);
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -114,7 +120,7 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
   function noPreview() {
     setStatus('NO PREVIEW');
     const canStream = !$('buy').hidden;
-    flash(Date.now() < RELEASE ? 'NO PREVIEW YET — OUT 12.18'
+    flash(!isOut() ? 'NO PREVIEW YET — OUT 12.18'
       : canStream ? 'NO PREVIEW — STREAM IT BELOW' : 'NO PREVIEW');
   }
 
@@ -208,7 +214,7 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
     form.hidden = true;
     show(String(contact.status).toLowerCase() === 'pending'
       ? 'ALMOST THERE: CHECK YOUR INBOX TO CONFIRM.'
-      : "YOU'RE ON THE LIST. SEE YOU 12.18.");
+      : isOut() ? "YOU'RE ON THE LIST." : "YOU'RE ON THE LIST. SEE YOU 12.18.");
   });
 
   form.addEventListener('submit', (e) => {
@@ -246,18 +252,26 @@ const fmtTime = (s) => (isFinite(s) ? pad2(Math.floor(s / 60)) + ':' + pad2(Math
   });
 })();
 
-/* ---------------- release countdown ---------------- */
+/* ---------------- release switch + countdown ---------------- */
+// Before release the page shows the countdown and PRESALE. At release it
+// swaps in the "out now" version written into index.html:
+//   data-after="…"   the element's text after release
+//   data-after-only  hidden before release, shown after
+function applyRelease() {
+  document.querySelectorAll('[data-after]').forEach((el) => { el.textContent = el.dataset.after; });
+  document.querySelectorAll('[data-after-only]').forEach((el) => { el.hidden = false; });
+}
+
 (function countdown() {
-  const line = $('release-line');
   const box = $('countdown');
 
   function tick() {
-    const ms = RELEASE - Date.now();
-    if (ms <= 0) {
-      line.textContent = 'OUT NOW';
+    if (isOut()) {
       box.hidden = true;
+      applyRelease();
       return false;
     }
+    const ms = RELEASE - Date.now();
     const s = Math.floor(ms / 1000);
     const d = Math.floor(s / 86400);
     const h = Math.floor((s % 86400) / 3600);

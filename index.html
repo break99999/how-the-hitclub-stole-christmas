@@ -57,10 +57,12 @@
         <p class="sub">
           <span>A COMPILATION</span>
           <span aria-hidden="true">+</span>
-          <span id="release-line">OUT 12.18.2026</span>
+          <span id="release-line" data-after="OUT NOW">OUT 12.18.2026</span>
         </p>
         <p class="countdown" id="countdown" aria-live="off" hidden></p>
-        <a class="btn btn-red presale" href="https://too.fm/pealjao">PRESALE</a>
+        <!-- Becomes LISTEN NOW at release (midnight EST, see script.js). The too.fm
+             pre-save page turns into a listening page once the album is out. -->
+        <a class="btn btn-red presale" href="https://too.fm/pealjao" data-after="LISTEN NOW">PRESALE</a>
       </section>
 
       <section id="listen" class="player" aria-label="Player">
@@ -92,11 +94,11 @@
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l10 7-10 7V5zM19 5v14"/></svg>
             </button>
           </div>
-          <!-- Hidden until the links exist: put the real Bandcamp / streaming
-               links in the two hrefs, then delete `hidden` to show the buttons. -->
-          <div class="buy" id="buy" hidden>
-            <a href="#" class="btn">BUY</a>
-            <a href="#" class="btn btn-red">STREAM</a>
+          <!-- Hidden until release (midnight EST), then shown: BUY goes to the CD
+               in the label's shop, STREAM to the too.fm page. -->
+          <div class="buy" id="buy" hidden data-after-only>
+            <a href="https://hitclubrecords.com/merch/#hcr001-cd" class="btn">BUY</a>
+            <a href="https://too.fm/pealjao" class="btn btn-red">STREAM</a>
           </div>
         </div>
       </section>
@@ -132,7 +134,7 @@
 
       <section id="signup" class="signup" aria-labelledby="signup-title">
         <h2 id="signup-title">+ GET ON THE NICE LIST +</h2>
-        <p class="signup-blurb">leave your email and we'll let you know the moment the comp is out- as well as information about new releases and upcoming shows.</p>
+        <p class="signup-blurb" data-after="leave your email and we'll let you know about new releases and upcoming shows.">leave your email and we'll let you know the moment the comp is out- as well as information about new releases and upcoming shows.</p>
         <!-- Our form only collects the address (it has no name, so nothing is sent
              without JavaScript). script.js hands it to EmailOctopus's form below. -->
         <form class="signup-form" id="signup-form">
